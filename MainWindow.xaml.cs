@@ -18,6 +18,8 @@ namespace FlappyBirdSzeru2026_11
     /// </summary>
     public partial class MainWindow : Window
     {
+        FlappBirdManager manager = new FlappBirdManager(0);
+        Moving moving = new Moving();
         public MainWindow()
         {
             InitializeComponent();
@@ -26,11 +28,18 @@ namespace FlappyBirdSzeru2026_11
 
         private void GameLoop(object sender, EventArgs e)
         {
-            Moving moving = new Moving();
+            
             moving.PipeMoving(GameCanvas, PipeTop, PipeBottom);
             moving.BirdMovingY(GameCanvas, Bird, 3);
             moving.BirdMovingX(GameCanvas, Bird);
-            moving.IsColliding(Bird, PipeTop, PipeBottom);
+            manager.IsColliding(Bird, PipeTop, PipeBottom);
+            TextBox_TextChanged();
+            manager.Raining(GameCanvas, Counter, moving);
+        }
+
+        private void TextBox_TextChanged()
+        {
+            Counter.Text = manager.PointCounter.ToString();
         }
     }
 }

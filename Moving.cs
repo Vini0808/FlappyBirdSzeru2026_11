@@ -12,9 +12,12 @@ namespace FlappyBirdSzeru2026_11
     {
         private double pipeSpeed = 4;
         private Random rnd = new Random();
+
+        public double PipeSpeed { get => pipeSpeed; set => pipeSpeed = value; }
+
         internal void PipeMoving(Canvas canvas, Rectangle pipeTop, Rectangle pipeBottom)
         {
-            double x = Canvas.GetLeft(pipeTop) - pipeSpeed;
+            double x = Canvas.GetLeft(pipeTop) - PipeSpeed;
 
             if (x + pipeTop.Width < 0)
             {
@@ -63,19 +66,6 @@ namespace FlappyBirdSzeru2026_11
                 x += 5;
             }
             Canvas.SetLeft(bird, x);
-        }
-
-        internal void IsColliding(Rectangle bird, Rectangle pipeTop, Rectangle pipeBottom)
-        {
-            Rect birdRect = new Rect(Canvas.GetLeft(bird), Canvas.GetTop(bird), bird.Width - 5, bird.Height - 5);
-            Rect pipeTopRect = new Rect(Canvas.GetLeft(pipeTop), Canvas.GetTop(pipeTop), pipeTop.Width - 5, pipeTop.Height - 5);
-            Rect pipeBottomRect = new Rect(Canvas.GetLeft(pipeBottom), Canvas.GetTop(pipeBottom), pipeBottom.Width - 5, pipeBottom.Height - 5);
-
-            if (birdRect.IntersectsWith(pipeTopRect) || birdRect.IntersectsWith(pipeBottomRect))
-            {
-                MessageBox.Show("Game Over!");
-                Application.Current.Shutdown();
-            }
         }
     }
 }
