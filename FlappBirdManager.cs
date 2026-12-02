@@ -49,5 +49,17 @@ namespace FlappyBirdSzeru2026_11
                 moving.PipeSpeed *=  1.0005;
             }
         }
+
+        internal void Fog(Canvas canvas, TextBox textbox ,Moving moving)
+        {
+            if(pointCounter >= 1200)
+            {
+                canvas.Background = System.Windows.Media.Brushes.Wheat;
+                textbox.Background = System.Windows.Media.Brushes.Wheat;
+                textbox.Foreground = System.Windows.Media.Brushes.Black;
+                moving.Gravity = 4.5;
+                moving.PipeSpeed *= 1.0003;
+            }
+        }
     }
 }

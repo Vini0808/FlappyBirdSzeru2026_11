@@ -11,9 +11,11 @@ namespace FlappyBirdSzeru2026_11
     internal class Moving
     {
         private double pipeSpeed = 4;
+        double gravity = 3;
         private Random rnd = new Random();
 
         public double PipeSpeed { get => pipeSpeed; set => pipeSpeed = value; }
+        public double Gravity { get => gravity; set => gravity = value; }
 
         internal void PipeMoving(Canvas canvas, Rectangle pipeTop, Rectangle pipeBottom)
         {
@@ -31,7 +33,7 @@ namespace FlappyBirdSzeru2026_11
             Canvas.SetLeft(pipeTop, x);
             Canvas.SetLeft(pipeBottom, x);
         }
-        internal void BirdMovingY(Canvas canvas, Rectangle bird, double gravity)
+        internal void BirdMovingY(Canvas canvas, Rectangle bird)
         {
             double y = Canvas.GetTop(bird) + gravity;
             if (y < 0)

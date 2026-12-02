@@ -30,11 +30,12 @@ namespace FlappyBirdSzeru2026_11
         {
             
             moving.PipeMoving(GameCanvas, PipeTop, PipeBottom);
-            moving.BirdMovingY(GameCanvas, Bird, 3);
+            moving.BirdMovingY(GameCanvas, Bird);
             moving.BirdMovingX(GameCanvas, Bird);
             manager.IsColliding(Bird, PipeTop, PipeBottom);
             TextBox_TextChanged();
             manager.Raining(GameCanvas, Counter, moving);
+            manager.Fog(GameCanvas, Counter , moving);
         }
 
         private void TextBox_TextChanged()
