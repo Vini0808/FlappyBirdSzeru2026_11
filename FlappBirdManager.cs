@@ -24,7 +24,7 @@ namespace FlappyBirdSzeru2026_11
 
         internal void IsColliding(Rectangle bird, Rectangle pipeTop, Rectangle pipeBottom)
         {
-            Rect birdRect = new Rect(Canvas.GetLeft(bird), Canvas.GetTop(bird), bird.Width - 5, bird.Height - 5);
+            Rect birdRect = new Rect(Canvas.GetLeft(bird), Canvas.GetTop(bird), bird.Width - 7, bird.Height - 10);
             Rect pipeTopRect = new Rect(Canvas.GetLeft(pipeTop), Canvas.GetTop(pipeTop), pipeTop.Width - 5, pipeTop.Height - 5);
             Rect pipeBottomRect = new Rect(Canvas.GetLeft(pipeBottom), Canvas.GetTop(pipeBottom), pipeBottom.Width - 5, pipeBottom.Height - 5);
 
