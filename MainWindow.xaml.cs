@@ -20,15 +20,46 @@ namespace FlappyBirdSzeru2026_11
     {
         FlappBirdManager manager = new FlappBirdManager(0);
         Moving moving = new Moving();
+
+        //claude
+        // CompositionTarget.Rendering fires once per monitor refresh (60 Hz, 144 Hz, ...),
+        // so the game is updated at a fixed 60 steps per second instead, independent of the screen.
+        const double StepSeconds = 1.0 / 60;
+        const int MaxStepsPerFrame = 5;
+        readonly System.Diagnostics.Stopwatch stopwatch = System.Diagnostics.Stopwatch.StartNew();
+        double lastTime;
+        double accumulator;
+
         public MainWindow()
         {
             InitializeComponent();
             CompositionTarget.Rendering += GameLoop;
         }
 
+        //claude
         private void GameLoop(object sender, EventArgs e)
         {
-            
+            double now = stopwatch.Elapsed.TotalSeconds;
+            accumulator += now - lastTime;
+            lastTime = now;
+
+            int steps = 0;
+            while (accumulator >= StepSeconds && steps < MaxStepsPerFrame)
+            {
+                Update();
+                accumulator -= StepSeconds;
+                steps++;
+            }
+
+            // After a long pause (e.g. a MessageBox) don't try to catch up all the missed time.
+            if (steps == MaxStepsPerFrame)
+            {
+                accumulator = 0;
+            }
+        }
+
+        private void Update()
+        {
             moving.PipeMoving(GameCanvas, PipeTop, PipeBottom);
             moving.BirdMovingY(GameCanvas, Bird);
             moving.BirdMovingX(GameCanvas, Bird);
