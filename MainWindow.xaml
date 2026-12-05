@@ -7,7 +7,10 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="600" Width="500">
     <Grid>
-        <Canvas x:Name="GameCanvas" Background="SkyBlue" Focusable="True">
+        <Canvas x:Name="GameCanvas" Focusable="True">
+            <Canvas.Background>
+                <ImageBrush ImageSource="/Images/BackgroundStarter.png" Stretch="UniformToFill"/>
+            </Canvas.Background>
             <Rectangle x:Name="Bird" Width="30" Height="30" Canvas.Left="15" Canvas.Top="50">
                 <Rectangle.Fill>
                     <ImageBrush ImageSource="/Images/Flappy.png" Stretch="UniformToFill"/>
@@ -23,7 +26,7 @@
                     <ImageBrush ImageSource="/Images/Pipe1Main.png" Stretch="UniformToFill"/>
                 </Rectangle.Fill>
             </Rectangle>
-            <TextBox x:Name="Counter" Canvas.Left="440" TextWrapping="Wrap" Text="" Width="60" Height="25" HorizontalAlignment="Center" VerticalAlignment="Top" Background="SkyBlue"/>
+            <TextBox x:Name="Counter" Canvas.Left="440" TextWrapping="Wrap" Text="" Width="60" Height="25" HorizontalAlignment="Center" VerticalAlignment="Top" Background="Transparent"/>
         </Canvas>
     </Grid>
 </Window>

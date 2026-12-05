@@ -5,6 +5,8 @@ using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 
 namespace FlappyBirdSzeru2026_11
@@ -43,9 +45,7 @@ namespace FlappyBirdSzeru2026_11
         {
             if (pointCounter >= 600)
             {
-                canvas.Background = System.Windows.Media.Brushes.DarkBlue;
-                textbox.Background = System.Windows.Media.Brushes.DarkBlue;
-                textbox.Foreground = System.Windows.Media.Brushes.White;
+                canvas.Background = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/Images/BackgroundRain.png", UriKind.Absolute)));
                 moving.PipeSpeed *=  1.0005;
             }
         }
@@ -54,9 +54,7 @@ namespace FlappyBirdSzeru2026_11
         {
             if(pointCounter >= 1200)
             {
-                canvas.Background = System.Windows.Media.Brushes.Wheat;
-                textbox.Background = System.Windows.Media.Brushes.Wheat;
-                textbox.Foreground = System.Windows.Media.Brushes.Black;
+                canvas.Background = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/Images/BackgroundFog.png", UriKind.Absolute)));
                 moving.Gravity = 4.5;
                 moving.PipeSpeed *= 1.0003;
             }

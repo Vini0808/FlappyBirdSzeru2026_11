@@ -9,16 +9,17 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Images\BackgroundFog.png" />
+    <None Remove="Images\BackgroundRain.png" />
+    <None Remove="Images\BackgroundStarter.png" />
     <None Remove="Images\Flappy.png" />
-    <None Remove="Images\Pipe.png" />
     <None Remove="Images\Pipe1Main.png" />
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="Images\Pipe.png" />
-  </ItemGroup>
-
-  <ItemGroup>
+    <Resource Include="Images\BackgroundFog.png" />
+    <Resource Include="Images\BackgroundRain.png" />
+    <Resource Include="Images\BackgroundStarter.png" />
     <Resource Include="Images\Flappy.png" />
     <Resource Include="Images\Pipe1Main.png" />
   </ItemGroup>
