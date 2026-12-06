@@ -18,8 +18,8 @@ namespace FlappyBirdSzeru2026_11
     /// </summary>
     public partial class MainWindow : Window
     {
-        FlappBirdManager manager = new FlappBirdManager(0);
-        Moving moving = new Moving();
+        static Moving moving = new Moving();
+        FlappBirdManager manager = new FlappBirdManager(0, moving);
 
         //claude
         // CompositionTarget.Rendering fires once per monitor refresh (60 Hz, 144 Hz, ...),
@@ -70,8 +70,8 @@ namespace FlappyBirdSzeru2026_11
                 return;
             }
             TextBox_TextChanged();
-            manager.Raining(GameCanvas, Counter, moving);
-            manager.Fog(GameCanvas, Counter , moving);
+            manager.Raining(GameCanvas, Counter);
+            manager.Fog(GameCanvas, Counter);
         }
 
         private void EndGame()

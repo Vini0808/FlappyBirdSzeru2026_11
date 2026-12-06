@@ -14,10 +14,12 @@ namespace FlappyBirdSzeru2026_11
     internal class FlappBirdManager
     {
         int pointCounter = 0;
+        readonly Moving moving;
 
-        public FlappBirdManager(int pointCounter)
+        public FlappBirdManager(int pointCounter, Moving moving)
         {
             this.pointCounter = pointCounter;
+            this.moving = moving;
         }
 
         public int PointCounter { get => pointCounter;}
@@ -54,7 +56,7 @@ namespace FlappyBirdSzeru2026_11
                 Math.Max(0, shape.Height - shrinkY));
         }
 
-        internal void Raining(Canvas canvas, TextBox textbox, Moving moving)
+        internal void Raining(Canvas canvas, TextBox textbox)
         {
             if (pointCounter >= 600)
             {
@@ -67,7 +69,7 @@ namespace FlappyBirdSzeru2026_11
             }
         }
 
-        internal void Fog(Canvas canvas, TextBox textbox ,Moving moving)
+        internal void Fog(Canvas canvas, TextBox textbox)
         {
             if(pointCounter >= 1200)
             {
