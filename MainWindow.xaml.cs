@@ -37,14 +37,14 @@ namespace FlappyBirdSzeru2026_11
         }
 
         //claude
-        private void GameLoop(object sender, EventArgs e)
+        private void GameLoop(object? sender, EventArgs e)
         {
             double now = stopwatch.Elapsed.TotalSeconds;
             accumulator += now - lastTime;
             lastTime = now;
 
             int steps = 0;
-            while (accumulator >= StepSeconds && steps < MaxStepsPerFrame)
+            while (accumulator >= StepSeconds && steps < MaxStepsPerFrame && !manager.IsGameOver)
             {
                 Update();
                 accumulator -= StepSeconds;
@@ -64,9 +64,22 @@ namespace FlappyBirdSzeru2026_11
             moving.BirdMovingY(GameCanvas, Bird);
             moving.BirdMovingX(GameCanvas, Bird);
             manager.IsColliding(Bird, PipeTop, PipeBottom);
+            if (manager.IsGameOver)
+            {
+                EndGame();
+                return;
+            }
             TextBox_TextChanged();
             manager.Raining(GameCanvas, Counter, moving);
             manager.Fog(GameCanvas, Counter , moving);
+        }
+
+        private void EndGame()
+        {
+            // Stop the loop first, so the game doesn't keep updating behind the message.
+            CompositionTarget.Rendering -= GameLoop;
+            MessageBox.Show(this, "Game Over!");
+            Application.Current.Shutdown();
         }
 
         private void TextBox_TextChanged()

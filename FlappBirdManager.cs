@@ -22,18 +22,21 @@ namespace FlappyBirdSzeru2026_11
 
         public int PointCounter { get => pointCounter;}
 
-        
+        public bool IsGameOver { get; private set; }
+
+        bool isRaining;
+        bool isFoggy;
 
         internal void IsColliding(Rectangle bird, Rectangle pipeTop, Rectangle pipeBottom)
         {
-            Rect birdRect = new Rect(Canvas.GetLeft(bird), Canvas.GetTop(bird), bird.Width - 7, bird.Height - 10);
-            Rect pipeTopRect = new Rect(Canvas.GetLeft(pipeTop), Canvas.GetTop(pipeTop), pipeTop.Width - 5, pipeTop.Height - 5);
-            Rect pipeBottomRect = new Rect(Canvas.GetLeft(pipeBottom), Canvas.GetTop(pipeBottom), pipeBottom.Width - 5, pipeBottom.Height - 5);
+            Rect birdRect = GetHitbox(bird, 7, 10);
+            Rect pipeTopRect = GetHitbox(pipeTop, 5, 5);
+            Rect pipeBottomRect = GetHitbox(pipeBottom, 5, 5);
 
             if (birdRect.IntersectsWith(pipeTopRect) || birdRect.IntersectsWith(pipeBottomRect))
             {
-                MessageBox.Show("Game Over!");
-                Application.Current.Shutdown();
+                // MainWindow stops the game loop and shows the message.
+                IsGameOver = true;
             }
             else
             {
@@ -41,11 +44,25 @@ namespace FlappyBirdSzeru2026_11
             }
         }
 
+        // Shrinks the rectangle evenly on every side, so the hitbox stays centered on the image.
+        private static Rect GetHitbox(Rectangle shape, double shrinkX, double shrinkY)
+        {
+            return new Rect(
+                Canvas.GetLeft(shape) + shrinkX / 2,
+                Canvas.GetTop(shape) + shrinkY / 2,
+                Math.Max(0, shape.Width - shrinkX),
+                Math.Max(0, shape.Height - shrinkY));
+        }
+
         internal void Raining(Canvas canvas, TextBox textbox, Moving moving)
         {
             if (pointCounter >= 600)
             {
-                canvas.Background = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/Images/BackgroundRain.png", UriKind.Absolute)));
+                if (!isRaining)
+                {
+                    isRaining = true;
+                    canvas.Background = LoadBackground("BackgroundRain.png");
+                }
                 moving.PipeSpeed *=  1.0005;
             }
         }
@@ -54,10 +71,20 @@ namespace FlappyBirdSzeru2026_11
         {
             if(pointCounter >= 1200)
             {
-                canvas.Background = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/Images/BackgroundFog.png", UriKind.Absolute)));
-                moving.Gravity = 4.5;
+                if (!isFoggy)
+                {
+                    isFoggy = true;
+                    canvas.Background = LoadBackground("BackgroundFog.png");
+                    moving.Gravity = 4.5;
+                }
                 moving.PipeSpeed *= 1.0003;
             }
+        }
+
+        private static ImageBrush LoadBackground(string fileName)
+        {
+            var image = new BitmapImage(new Uri($"pack://application:,,,/Images/{fileName}", UriKind.Absolute));
+            return new ImageBrush(image) { Stretch = Stretch.UniformToFill };
         }
     }
 }

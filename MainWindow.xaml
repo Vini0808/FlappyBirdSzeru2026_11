@@ -21,7 +21,7 @@
                     <ImageBrush ImageSource="/Images/Pipe1Main.png" Stretch="UniformToFill"/>
                 </Rectangle.Fill>
             </Rectangle>
-            <Rectangle x:Name="PipeBottom" Width="60" Height="300" Canvas.Left="350" Canvas.Top="350">
+            <Rectangle x:Name="PipeBottom" Width="60" Height="200" Canvas.Left="350" Canvas.Top="350">
                 <Rectangle.Fill>
                     <ImageBrush ImageSource="/Images/Pipe1Main.png" Stretch="UniformToFill"/>
                 </Rectangle.Fill>

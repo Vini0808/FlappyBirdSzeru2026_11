@@ -10,11 +10,16 @@ namespace FlappyBirdSzeru2026_11
 {
     internal class Moving
     {
+        // Above roughly pipe width + bird width per step, a pipe could jump over the bird
+        // between two steps and the collision would be missed. 12 stays far below that.
+        private const double MaxPipeSpeed = 12;
+        private const double PipeGapSize = 150;
+
         private double pipeSpeed = 4;
         double gravity = 3;
         private Random rnd = new Random();
 
-        public double PipeSpeed { get => pipeSpeed; set => pipeSpeed = value; }
+        public double PipeSpeed { get => pipeSpeed; set => pipeSpeed = Math.Min(value, MaxPipeSpeed); }
         public double Gravity { get => gravity; set => gravity = value; }
 
         internal void PipeMoving(Canvas canvas, Rectangle pipeTop, Rectangle pipeBottom)
@@ -26,8 +31,8 @@ namespace FlappyBirdSzeru2026_11
                 x = canvas.ActualWidth;
                 double gapY = rnd.Next(50, 250);
                 pipeTop.Height = gapY;
-                Canvas.SetTop(pipeBottom, gapY + 150);
-                pipeBottom.Height = canvas.ActualHeight - (gapY + 100);
+                Canvas.SetTop(pipeBottom, gapY + PipeGapSize);
+                pipeBottom.Height = Math.Max(0, canvas.ActualHeight - (gapY + PipeGapSize));
             }
 
             Canvas.SetLeft(pipeTop, x);
@@ -36,14 +41,6 @@ namespace FlappyBirdSzeru2026_11
         internal void BirdMovingY(Canvas canvas, Rectangle bird)
         {
             double y = Canvas.GetTop(bird) + gravity;
-            if (y < 0)
-            {
-                y = 0;
-            }
-            else if (y + bird.Height > canvas.ActualHeight)
-            {
-                y = canvas.ActualHeight - bird.Height;
-            }
 
             if (Keyboard.IsKeyDown(Key.Space) || Keyboard.IsKeyDown(Key.Up) || Keyboard.IsKeyDown(Key.W) || Keyboard.IsKeyDown(Key.Enter))
             {
@@ -52,6 +49,9 @@ namespace FlappyBirdSzeru2026_11
             {
                 y += 5;
             }
+
+            // Clamp after the input, so the bird can never end up outside the canvas.
+            y = Math.Clamp(y, 0, Math.Max(0, canvas.ActualHeight - bird.Height));
             Canvas.SetTop(bird, y);
         }
 
@@ -67,6 +67,9 @@ namespace FlappyBirdSzeru2026_11
             {
                 x += 5;
             }
+
+            // Without this the bird could fly off the left edge, where pipes never reach it.
+            x = Math.Clamp(x, 0, Math.Max(0, canvas.ActualWidth - bird.Width));
             Canvas.SetLeft(bird, x);
         }
     }
